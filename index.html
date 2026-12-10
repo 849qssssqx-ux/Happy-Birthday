@@ -96,7 +96,7 @@ footer button{margin-top:16px}
 @keyframes sp{to{transform:translateY(24px) scale(.2) rotate(90deg);opacity:0}}
 .letter{padding:80px 18px;background:linear-gradient(180deg,#fff,var(--sky2))}
 .paper{max-width:640px;margin:auto;background:#fff;border-radius:18px;padding:34px 28px;box-shadow:0 20px 50px rgba(27,63,209,.2);border-top:8px solid var(--royal)}
-.paper p{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.15rem;line-height:2;min-height:13em;color:var(--navy);margin:0}
+.paper p{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.15rem;line-height:2;min-height:21em;color:var(--navy);margin:0}
 .lh{font-size:1.6rem;color:var(--royal);margin-bottom:8px}.sg2{text-align:right;color:var(--royal);font-size:1.3rem}
 .caret{border-right:2px solid var(--royal)}
 #lock{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(circle at 70% 20%,#4fa3ff,transparent 45%),linear-gradient(160deg,#05123f,var(--royal));transition:opacity .9s}
@@ -110,6 +110,39 @@ footer button{margin-top:16px}
 .hc{margin-top:26px;text-align:center}
 .hl{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:var(--sky2);margin-bottom:10px}
 .hc .cdb{min-width:70px;padding:10px 8px}.hc .cdb b{font-size:1.8rem}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sh{to{background-position:200% 0}}
+@keyframes fl2{50%{transform:translateY(-12px) rotate(6deg)}}
+@keyframes tw{50%{opacity:.15;transform:scale(.5)}}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+@keyframes hb{to{transform:translate(var(--dx),-130px) scale(1.5);opacity:0}}
+.hero:before,#gate:before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent,rgba(135,206,235,.28),transparent 38%,rgba(255,255,255,.14),transparent 70%);animation:spin 24s linear infinite;z-index:0}
+#gate{overflow:hidden}#gate>*{position:relative;z-index:1}
+.hero{padding-bottom:100px}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:70px;background:var(--sky);z-index:1;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V35Q150 0 300 35T600 35T900 35T1200 35V70Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70V35Q150 0 300 35T600 35T900 35T1200 35V70Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.hero h1 span{background:linear-gradient(90deg,#87ceeb,#fff,#87ceeb);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite;filter:drop-shadow(0 0 18px rgba(135,206,235,.6))}
+.star{position:absolute!important;z-index:1!important;background:#fff;border-radius:50%;animation:tw 3s ease-in-out infinite}
+.title{background:linear-gradient(90deg,var(--royal),var(--sky),var(--royal));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 6s linear infinite}
+.tile{position:relative;overflow:hidden}.tile>*{position:relative}
+.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 55%);opacity:0;transition:opacity .3s}
+.tile:hover:before{opacity:1}
+.st{transition:transform .3s,box-shadow .3s}.st:hover{transform:translateY(-5px);box-shadow:0 0 34px rgba(135,206,235,.55)}
+.big .in{position:relative;z-index:1}
+.big:before,.big:after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
+.big:before{width:560px;height:560px;margin:-280px 0 0 -280px;border:2px dashed rgba(135,206,235,.55);animation:spin 40s linear infinite}
+.big:after{width:380px;height:380px;margin:-190px 0 0 -190px;border:1px solid rgba(135,206,235,.6);box-shadow:0 0 40px rgba(135,206,235,.3) inset;animation:spin 30s linear infinite reverse}
+.big .ic{display:inline-block;animation:fl2 5s ease-in-out infinite}
+.paper p{background:repeating-linear-gradient(transparent 0 calc(2.3rem - 1px),rgba(135,206,235,.55) calc(2.3rem - 1px) 2.3rem)}
+button{position:relative;overflow:hidden}
+.rp{position:absolute;border-radius:50%;background:rgba(135,206,235,.65);transform:scale(0);animation:rp .6s linear;pointer-events:none}
+.hb{position:fixed;pointer-events:none;z-index:60;font-size:20px;animation:hb 1.2s ease-out forwards}
+#cg{position:fixed;left:0;top:0;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;background:radial-gradient(circle,rgba(135,206,235,.35),transparent 65%);pointer-events:none;z-index:4}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.b4{background:linear-gradient(160deg,var(--sky2),#9fd8f5);color:var(--navy)}.b4 h2{color:var(--royal)}.b4 .nm{color:var(--royal)}
+.b5{background:linear-gradient(200deg,#3d6bff,var(--navy));color:#fff}.b5 h2{color:var(--sky2)}
+.big p{font-size:clamp(1rem,2.8vw,1.22rem)!important;line-height:1.9!important}
+.big .in{max-width:700px}
+.tile p{font-size:.98rem}
 </style>
 </head>
 <body class="lock">
@@ -158,7 +191,7 @@ footer button{margin-top:16px}
   <div class="in">
     <div class="ic">🌤️</div>
     <h2>Dear <span class="nm n">Kashaf</span>,</h2>
-    <p>Today the whole sky is blue just for you. May every morning of this new year feel as bright, calm and full of promise as a clear sunny sky. You deserve every good thing that is coming your way.</p>
+    <p>Some people arrive in our lives like a sunrise, quietly, and then suddenly everything looks different. You are one of those people. Today the calendar turns another page for you, but I do not see it as getting older. I see it as another chapter in a story that is beautiful because you are the one writing it. May this day find you rested, loved and a little bit spoiled, and may you remember that the world is brighter with you in it.</p>
   </div>
 </section>
 
@@ -166,7 +199,23 @@ footer button{margin-top:16px}
   <div class="in">
     <div class="ic">🌟</div>
     <h2>You shine, <span class="nm n">Kashaf</span></h2>
-    <p>Your kindness, your smile and your spirit make this world a better place. May this year bring you bigger dreams, braver steps and a heart that is always full of joy. Keep shining, you were born to.</p>
+    <p>There is a kind of light that does not need a spotlight. It simply walks into a room, and the room remembers how to breathe. That is you. Your kindness is not loud, but it stays with people long after you have left. Your laughter turns ordinary days into small celebrations. Never let anyone dim that glow, and never apologise for how softly you love. The world needs more of exactly what you are.</p>
+  </div>
+</section>
+
+<section class="big b4">
+  <div class="in">
+    <div class="ic">🕊️</div>
+    <h2>Things I wish for your heart</h2>
+    <p>I wish you mornings that feel unhurried and nights that feel safe. I wish you courage on the days you doubt yourself, and the wisdom to know you were always enough. I wish you friends who stay, laughter that makes your stomach hurt, and quiet moments where you finally hear how proud your own heart is of you. May every tear you cry be a seed, and may it grow into something beautiful.</p>
+  </div>
+</section>
+
+<section class="big b5">
+  <div class="in">
+    <div class="ic">🌌</div>
+    <h2>The year ahead</h2>
+    <p>Think of this new year as a blank sky, wide open and waiting for your stars. Some days will be cloudy, and that is alright, because even clouds drift away. Chase the dreams that scare you a little. Say yes to the invitations that make you curious. Rest without guilt, and begin again without fear. Whatever you are building, keep going, because the best things in your life are quietly on their way to you.</p>
   </div>
 </section>
 
@@ -174,13 +223,13 @@ footer button{margin-top:16px}
   <div class="in">
     <div class="ic">💙</div>
     <h2>Happy Birthday, <span class="nm n">Kashaf</span>!</h2>
-    <p>Make a wish, blow out the candles and let the universe do the rest. Here is to laughter, success, good health and a year that treats you like royalty. Today is all yours, enjoy every single moment.</p>
+    <p>So here is to you: to the person you were, who tried so hard, to the person you are, who is doing wonderfully, and to the person you are becoming, who is going to astonish you. Make a wish, blow the candles, and believe it fully. May this year treat you like royalty, may it wrap you in blue skies and soft laughter, and may every wish you whisper tonight find its way home. Today is yours. Happy Birthday!</p>
   </div>
 </section>
 
 <section class="letter"><div class="paper">
   <div class="serif lh">My dearest Kashaf,</div>
-  <p id="lt" data-t="On your special day I just want you to know how much you matter. You bring light into every room you walk into, and the world feels softer because you are in it. I hope this year surprises you with joy, rewards you for every effort, and wraps you in the same love you give so freely. Never stop being you. Happy Birthday, Kashaf!"></p>
+  <p id="lt" data-t="I have been thinking about how to put into words what you mean, and every sentence felt too small. So let me say it simply. You make life gentler. The people around you feel safer, lighter and more understood because you exist. You have a rare way of turning ordinary moments into memories worth keeping. On this birthday, I hope you finally see yourself the way the people who love you see you: strong, graceful, endlessly kind and completely irreplaceable. Whatever this year brings, remember that you are never walking alone. Happy Birthday, Kashaf, and thank you for being you!"></p>
   <div class="serif sg2">Always with love 💙</div>
 </div></section>
 
@@ -191,18 +240,20 @@ footer button{margin-top:16px}
 
 <script>
 var W=[
-["🎈","May your day be as bright as your smile, NAME.","t1"],
-["💙","NAME, you make the world a little bluer and a lot better.","t2"],
-["🥳","Cheers to another year of being absolutely amazing, NAME!","t3"],
-["👑","Today you are royalty, NAME. Enjoy the crown.","t4"],
-["🌈","Wishing you a year of rainbows after every rain, NAME.","t3"],
-["✨","Age is just a number. Awesome is forever, NAME.","t1"],
-["🎁","Your best gift is the love around you, NAME.","t2"],
-["🚀","Aim higher this year, NAME. The sky is not the limit.","t4"],
-["🍰","Eat the cake first, worry later, NAME!","t3"],
-["🌊","May joy flow to you like waves on a calm sea, NAME.","t1"],
-["🕊️","Peace, health and happiness always, NAME.","t2"],
-["🎶","Let today be the happiest song of your year, NAME.","t4"]
+["🎈","Another trip around the sun, NAME, and the universe still has not found anyone quite like you.","t1"],
+["💙","NAME, may your life be written in blue ink: calm like the sea, deep like the sky, endless like hope.","t2"],
+["🌙","Even the moon needs the night to shine. Every dark chapter only made you glow brighter, NAME.","t3"],
+["👑","You do not need a crown to be royalty, NAME. Your kindness already wears one.","t4"],
+["🌱","May the seeds you planted in silence bloom loudly this year, NAME.","t3"],
+["✨","Stars never compete with each other, they simply shine. Keep shining, NAME.","t1"],
+["📖","Your story is the kind people quote, NAME. Write the next page without fear.","t2"],
+["🚀","Dream bigger than the sky, NAME. Wings were never meant to stay folded.","t4"],
+["🌊","Like the ocean, NAME, you hold great depth beneath a calm smile.","t3"],
+["🕯️","One candle, one wish, one beautiful soul. Make it count, NAME.","t1"],
+["🌈","May every storm you survive leave a rainbow behind for you, NAME.","t2"],
+["🎶","Let this year sing your name like a favourite song, NAME.","t4"],
+["🕊️","Peace in your heart, health in your days and love in every corner of your life, NAME.","t3"],
+["🦋","Becoming takes time, NAME. Look how beautifully you are unfolding.","t1"]
 ];
 var grid=document.getElementById('grid'),name='Kashaf';
 function build(){
@@ -238,7 +289,7 @@ function roll(el,step,base){
     el.appendChild(w);if(i<words.length-1)el.appendChild(document.createTextNode(' '));
   });
 }
-document.querySelectorAll('.big').forEach(function(b){roll(b.querySelector('h2'),55,200);roll(b.querySelector('p'),14,900)});
+document.querySelectorAll('.big').forEach(function(b){roll(b.querySelector('h2'),55,200);var pp=b.querySelector('p');roll(pp,Math.min(14,2600/pp.textContent.length),900)});
 var cio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;cio.unobserve(x.target);
   var el=x.target,to=+el.dataset.to,suf=el.dataset.suf,t0=performance.now(),d=2200;
   (function f(t){var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-US')+(p===1?suf:'');if(p<1)requestAnimationFrame(f)})(t0);
@@ -266,7 +317,7 @@ document.getElementById('blow').onclick=function(){
     r.textContent='Your wish is on its way to the stars, Kashaf 💙';burst();fireworks()}
   else{lit=true;cb.classList.remove('off');bt.textContent='Blow the candles 🌬️';r.textContent=''}
 };
-var lt=document.getElementById('lt'),lio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;lio.disconnect();var t=lt.dataset.t,i=0;lt.className='caret';(function ty(){lt.textContent=t.slice(0,++i);if(i<t.length)setTimeout(ty,24);else lt.className=''})()})},{threshold:.5});lio.observe(lt);
+var lt=document.getElementById('lt'),lio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;lio.disconnect();var t=lt.dataset.t,i=0;lt.className='caret';(function ty(){lt.textContent=t.slice(0,++i);if(i<t.length)setTimeout(ty,16);else lt.className=''})()})},{threshold:.5});lio.observe(lt);
 addEventListener('scroll',function(){var h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
 var lastsp=0;addEventListener('pointermove',function(e){var n=Date.now();if(n-lastsp<70)return;lastsp=n;var d=document.createElement('span');d.className='sp';d.textContent='✦';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},800)});
 /* COUNTDOWN TARGET: 12:00 AM on 11 Dec 2026, viewer's local time */
@@ -277,6 +328,15 @@ function cdTick(){var d=tgt-Date.now();
   var s=Math.floor(d/1000);document.getElementById('lh').textContent=pad(Math.floor(s/3600));document.getElementById('lm').textContent=pad(Math.floor(s%3600/60));document.getElementById('ls').textContent=pad(s%60);
   setTimeout(cdTick,250)}
 cdTick();
+for(var q=0;q<45;q++){var st=document.createElement('div');st.className='star';var z=2+Math.random()*2.5;st.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*90+'%;width:'+z+'px;height:'+z+'px;animation-delay:'+(-Math.random()*3)+'s;animation-duration:'+(2+Math.random()*3)+'s';hero.appendChild(st)}
+if(matchMedia('(hover:hover)').matches){
+  grid.addEventListener('pointermove',function(e){var t=e.target.closest('.tile');if(!t)return;var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%');t.style.transform='perspective(700px) rotateX('+((.5-y)*14)+'deg) rotateY('+((x-.5)*14)+'deg) translateY(-6px)'});
+  grid.addEventListener('pointerout',function(e){var t=e.target.closest('.tile');if(t&&!t.contains(e.relatedTarget))t.style.transform=''});
+  var cg=document.createElement('div');cg.id='cg';document.body.appendChild(cg);
+  addEventListener('pointermove',function(e){cg.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'});
+}
+grid.addEventListener('click',function(e){var t=e.target.closest('.tile');if(!t)return;var em=['💙','✨','🎉','⭐'];for(var i=0;i<8;i++){var h=document.createElement('span');h.className='hb';h.textContent=em[i%4];h.style.left=e.clientX+'px';h.style.top=e.clientY+'px';h.style.setProperty('--dx',(Math.random()*160-80)+'px');document.body.appendChild(h);(function(x){setTimeout(function(){x.remove()},1300)})(h)}});
+document.addEventListener('pointerdown',function(e){var b=e.target.closest('button');if(!b)return;var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),p=document.createElement('span');p.className='rp';p.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.appendChild(p);setTimeout(function(){p.remove()},650)});
 build();
 </script>
 </body>
