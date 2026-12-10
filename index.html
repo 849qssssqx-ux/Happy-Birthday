@@ -99,6 +99,17 @@ footer button{margin-top:16px}
 .paper p{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.15rem;line-height:2;min-height:13em;color:var(--navy);margin:0}
 .lh{font-size:1.6rem;color:var(--royal);margin-bottom:8px}.sg2{text-align:right;color:var(--royal);font-size:1.3rem}
 .caret{border-right:2px solid var(--royal)}
+#lock{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;color:#fff;background:radial-gradient(circle at 70% 20%,#4fa3ff,transparent 45%),linear-gradient(160deg,#05123f,var(--royal));transition:opacity .9s}
+#lock .gf{font-size:5rem;animation:bn 1.4s infinite}
+#lock h2{font-size:clamp(1.5rem,5.5vw,2.4rem);margin:10px 0 24px;max-width:520px}
+.cdw{display:flex;gap:12px;justify-content:center}
+.cdb{background:rgba(255,255,255,.12);border:1px solid rgba(135,206,235,.6);border-radius:16px;padding:14px 12px;min-width:84px}
+.cdb b{display:block;font:900 2.4rem "Playfair Display",Georgia,serif;font-variant-numeric:tabular-nums lining-nums}
+.cdb span{font-size:.72rem;color:var(--sky2);letter-spacing:.15em;text-transform:uppercase}
+#lsub{margin-top:22px;color:var(--sky2)}
+.hc{margin-top:26px;text-align:center}
+.hl{letter-spacing:.25em;text-transform:uppercase;font-size:.8rem;color:var(--sky2);margin-bottom:10px}
+.hc .cdb{min-width:70px;padding:10px 8px}.hc .cdb b{font-size:1.8rem}
 </style>
 </head>
 <body class="lock">
@@ -110,9 +121,11 @@ footer button{margin-top:16px}
 <header class="hero">
   <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
   <div class="tag">A special day for</div>
-  <label class="ph" id="ph"><input type="file" accept="image/*" id="pf" hidden><span id="pt">📷<br>Tap to add<br>her photo</span></label>
+  <div class="cake">🎂</div>
   <h1>Happy<br><span>Birthday</span><br><em class="nm2" id="heroName">Kashaf</em></h1>
   <div class="form"><button id="go">Open the wishes 🎉</button></div>
+<div class="hc"><div class="hl" id="hl">Birthday begins in</div>
+<div class="cdw" id="cdw"><div class="cdb"><b id="lh">00</b><span>Hours</span></div><div class="cdb"><b id="lm">00</b><span>Minutes</span></div><div class="cdb"><b id="ls">00</b><span>Seconds</span></div></div></div>
   <div class="hint">Scroll down for your wishes ↓</div>
 </header>
 <div class="mq"><div class="mt" id="mt"></div></div>
@@ -237,7 +250,6 @@ function play(){if(!mOn||!AC)return;var t=AC.currentTime+.1,B=.5;mel.forEach(fun
 function music(on){mOn=on;document.getElementById('mb').textContent=on?'🔊':'🔇';clearTimeout(mt);if(on){try{AC=new(window.AudioContext||window.webkitAudioContext)();play()}catch(e){}}else if(AC){try{AC.close()}catch(e){}AC=null}}
 document.getElementById('mb').onclick=function(){music(!mOn)};
 document.getElementById('open').onclick=function(){var g=document.getElementById('gate');g.style.opacity=0;g.style.pointerEvents='none';setTimeout(function(){g.style.display='none'},800);document.body.classList.remove('lock');burst();fireworks();music(true)};
-document.getElementById('pf').onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var p=document.getElementById('ph');p.style.backgroundImage='url('+r.result+')';document.getElementById('pt').style.display='none'};r.readAsDataURL(f)};
 var hero=document.querySelector('.hero'),bc=['#87ceeb','#3d6bff','#ffffff','#bfe6fb','#1b3fd1'];
 for(var i=0;i<9;i++){var b=document.createElement('div');b.className='bl';b.style.left=(5+i*11)+'%';b.style.background='radial-gradient(circle at 30% 30%,#fff,'+bc[i%5]+')';b.style.animationDuration=(9+Math.random()*8)+'s';b.style.animationDelay=(-Math.random()*12)+'s';hero.appendChild(b)}
 var mtx='KIND ✦ BRAVE ✦ BRILLIANT ✦ RADIANT ✦ STRONG ✦ GENEROUS ✦ UNIQUE ✦ LOVED ✦ KASHAF ✦ ';document.getElementById('mt').textContent=mtx+mtx+mtx+mtx;
@@ -257,6 +269,14 @@ document.getElementById('blow').onclick=function(){
 var lt=document.getElementById('lt'),lio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;lio.disconnect();var t=lt.dataset.t,i=0;lt.className='caret';(function ty(){lt.textContent=t.slice(0,++i);if(i<t.length)setTimeout(ty,24);else lt.className=''})()})},{threshold:.5});lio.observe(lt);
 addEventListener('scroll',function(){var h=document.documentElement;document.getElementById('pg').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
 var lastsp=0;addEventListener('pointermove',function(e){var n=Date.now();if(n-lastsp<70)return;lastsp=n;var d=document.createElement('span');d.className='sp';d.textContent='✦';d.style.left=e.clientX+'px';d.style.top=e.clientY+'px';document.body.appendChild(d);setTimeout(function(){d.remove()},800)});
+/* COUNTDOWN TARGET: 12:00 AM on 11 Dec 2026, viewer's local time */
+var tgt=new Date(2026,11,11,0,0,0).getTime(),wasBefore=tgt-Date.now()>0;
+function pad(n){return(n<10?'0':'')+n}
+function cdTick(){var d=tgt-Date.now();
+  if(d<=0){document.getElementById('cdw').style.display='none';document.getElementById('hl').textContent='🎉 It is Kashaf\u2019s birthday today! 🎉';if(wasBefore){burst();fireworks()}return}
+  var s=Math.floor(d/1000);document.getElementById('lh').textContent=pad(Math.floor(s/3600));document.getElementById('lm').textContent=pad(Math.floor(s%3600/60));document.getElementById('ls').textContent=pad(s%60);
+  setTimeout(cdTick,250)}
+cdTick();
 build();
 </script>
 </body>
